@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="teamsViewModel"
+            type="com.example.counterapp.TeamsViewModel" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".MainActivity">
+
+        <TextView
+            android:id="@+id/teamA_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="50dp"
+            android:text="Team A"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@+id/viewAnimator"
+            app:layout_constraintHorizontal_bias="0.452"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/teamA_score"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="50dp"
+            android:text="@{String.valueOf(teamsViewModel.teamAScore)}"
+            android:textSize="24sp"
+            app:layout_constraintEnd_toEndOf="@+id/teamA_name"
+            app:layout_constraintHorizontal_bias="0.494"
+            app:layout_constraintStart_toStartOf="@+id/teamA_name"
+            app:layout_constraintTop_toBottomOf="@+id/teamA_name" />
+
+        <Button
+            android:onClick="@{() -> teamsViewModel.add1TeamA()}"
+            android:layout_marginVertical="50dp"
+            android:id="@+id/add1_teamA"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="+1"
+            app:layout_constraintEnd_toEndOf="@+id/teamA_score"
+            app:layout_constraintStart_toStartOf="@+id/teamA_score"
+            app:layout_constraintTop_toBottomOf="@+id/teamA_score" />
+
+        <Button
+            android:onClick="@{() -> teamsViewModel.add2TeamA()}"
+            android:id="@+id/add2_teamA"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="50dp"
+            android:text="+2"
+            app:layout_constraintEnd_toEndOf="@+id/add1_teamA"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="@+id/add1_teamA"
+            app:layout_constraintTop_toBottomOf="@+id/add1_teamA" />
+
+        <ViewAnimator
+            android:id="@+id/viewAnimator"
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="50dp"
+            android:layout_marginBottom="350dp"
+            android:background="@android:color/darker_gray"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/teamB_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="50dp"
+            android:text="Team B"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/viewAnimator"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/teamB_score"
+            android:layout_marginTop="50dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{String.valueOf(teamsViewModel.teamBScore)}"
+            android:textSize="24sp"
+            app:layout_constraintEnd_toEndOf="@+id/teamB_name"
+            app:layout_constraintStart_toStartOf="@+id/teamB_name"
+            app:layout_constraintTop_toBottomOf="@+id/teamB_name" />
+
+        <Button
+            android:onClick="@{() -> teamsViewModel.add1TeamB()}"
+            android:id="@+id/add1_teamB"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="50dp"
+            android:text="+1"
+            app:layout_constraintEnd_toEndOf="@+id/teamB_score"
+            app:layout_constraintStart_toStartOf="@+id/teamB_score"
+            app:layout_constraintTop_toBottomOf="@+id/teamB_score" />
+
+        <Button
+            android:onClick="@{() -> teamsViewModel.add2TeamB()}"
+            android:id="@+id/add2_teamB"
+            android:layout_marginTop="50dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="+2"
+            app:layout_constraintEnd_toEndOf="@+id/add1_teamB"
+            app:layout_constraintStart_toStartOf="@+id/add1_teamB"
+            app:layout_constraintTop_toBottomOf="@+id/add1_teamB" />
+
+        <Button
+            android:onClick="@{() -> teamsViewModel.reset()}"
+            android:id="@+id/reset_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Reset"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/viewAnimator" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
